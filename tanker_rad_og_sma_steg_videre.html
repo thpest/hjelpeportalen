@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tanker, råd og små steg videre</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --text: #2d2a26;
+      --muted: #6f6a63;
+      --line: #e5ddd2;
+      --accent: #7a5c3e;
+      --accent-soft: #efe4d6;
+      --accent-dark: #5d452e;
+      --hero: linear-gradient(135deg, #f6eee4 0%, #f8f5ef 100%);
+      --shadow: 0 8px 28px rgba(72, 55, 38, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.65;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: var(--hero);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 42px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px 0;
+      font-size: 40px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #514b44;
+      margin: 0;
+      max-width: 820px;
+    }
+
+    .top-actions {
+      margin-top: 24px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 14px 0;
+      font-size: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h3 {
+      margin: 0 0 10px 0;
+      font-size: 20px;
+    }
+
+    p {
+      margin-top: 0;
+      color: #4f4943;
+    }
+
+    ul {
+      margin: 10px 0 0 18px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .footer-box {
+      margin-top: 24px;
+      background: #fcfaf6;
+      border: 1px solid #ece2d4;
+      border-radius: 18px;
+      padding: 22px;
+      color: #5c544c;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="eyebrow">Arkiv for selvhjelp</div>
+      <h1>Tanker, råd og små steg videre</h1>
+      <p class="lead">
+        Dette arkivet er laget som et rolig sted for ettertanke. Her finner du korte tekster om livsområder som mange strever med:
+        økonomi, helse, relasjoner, indre styrke, rot og orden, håp og små steg videre. Tekstene er ikke skrevet for å dømme,
+        men for å hjelpe deg å se litt klarere og kanskje finne ett godt steg videre.
+      </p>
+      <div class="top-actions">
+        <a href="hjelpeportal_varmt_utkast.html" class="btn btn-primary">Tilbake til forsiden</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3>Økonomi og oversikt</h3>
+        <p>
+          Når økonomien er vanskelig, blir tankene ofte tunge. Da kan oversikt være et første steg mot ro.
+          Mange oppdager at små faste utgifter, abonnementer eller ting de ikke bruker, tapper mer enn de tror.
+        </p>
+        <ul>
+          <li>Vet du hva som kommer inn og går ut hver måned?</li>
+          <li>Finnes det utgifter du kan redusere?</li>
+          <li>Har du ting du ikke bruker, som kan selges?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Helse og kropp</h3>
+        <p>
+          Kroppen bærer ofte mer enn vi forstår. Lite søvn, stillesitting, uro og dårlig mat kan forsterke en tung periode.
+          Små endringer kan være mer verdifulle enn store planer som aldri blir noe av.
+        </p>
+        <ul>
+          <li>Sover du nok?</li>
+          <li>Beveger du deg litt i løpet av dagen?</li>
+          <li>Hva gir deg energi, og hva tapper deg?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Venner og relasjoner</h3>
+        <p>
+          Mange kjenner på ensomhet, selv om de sjelden sier det høyt. Relasjoner bygges ofte i små steg:
+          et hei, en prat, en invitasjon eller et sted der mennesker møtes naturlig.
+        </p>
+        <ul>
+          <li>Har du noen å snakke med?</li>
+          <li>Tar du selv små initiativ til kontakt?</li>
+          <li>Finnes det arenaer der du kan møte andre?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Indre styrke og «jeg-et»</h3>
+        <p>
+          Når livet er tungt, mister mange kontakten med seg selv. Derfor er det viktig å styrke det indre livet,
+          bygge selvrespekt og øve seg på å møte seg selv med litt mer vennlighet.
+        </p>
+        <ul>
+          <li>Hvordan snakker du til deg selv?</li>
+          <li>Hva bygger deg opp innenfra?</li>
+          <li>Hva gir deg ro og verdighet?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Nyheter og mental ro</h3>
+        <p>
+          Verden er full av uro, tragedier og støy. For mange blir dette en ekstra belastning. Det er ikke feil å skjerme seg.
+          Noen ganger er det klokt å velge mindre støy og mer ro.
+        </p>
+        <ul>
+          <li>Hvor mye negativt stoff slipper du inn hver dag?</li>
+          <li>Gir nyhetsstrømmen deg innsikt, eller bare uro?</li>
+          <li>Kan du lage små pauser fra støy?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Rot og orden rundt deg</h3>
+        <p>
+          Det ytre og det indre henger ofte sammen. Når alt rundt oss flyter, kan det også føles rotete inni oss.
+          For noen blir rot et tegn på at kreftene er brukt opp. Da handler det ikke om skam, men om å begynne forsiktig.
+        </p>
+        <ul>
+          <li>Hvordan ser det ut rundt deg der du bor?</li>
+          <li>Er det ett lite område du kan rydde i dag?</li>
+          <li>Kan ytre orden gi deg litt mer ro innvendig?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Prat med noen</h3>
+        <p>
+          Det hjelper ofte å sette ord på det som er tungt. Samtalen trenger ikke være perfekt. Det holder å begynne.
+          Mange bærer alt alene altfor lenge.
+        </p>
+        <ul>
+          <li>Hvem kunne du tatt kontakt med i dag?</li>
+          <li>Hva ville vært en enkel første setning?</li>
+          <li>Hva skjer hvis du ikke lenger bærer alt alene?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Små steg videre</h3>
+        <p>
+          De fleste gode endringer skjer litt etter litt. Ikke alt på en gang. Ikke perfekt. Men ett steg, så ett til.
+          Små mål kan være mer livsnære og mer virksomme enn store krav.
+        </p>
+        <ul>
+          <li>Hva er ett godt steg du kan ta i dag?</li>
+          <li>Hva er realistisk denne uka?</li>
+          <li>Hva kan gi deg litt mer håp eller retning?</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>Mørke tanker og håp</h3>
+        <p>
+          Når livet oppleves mørkt, kan det være vanskelig å tro at noe kan bli bedre. Men slike perioder må du ikke stå alene i.
+          Det er viktig å søke hjelp raskt når tankene blir tunge og skremmende.
+        </p>
+        <ul>
+          <li>Har du noen du kan kontakte med en gang?</li>
+          <li>Kan du si høyt at du ikke har det bra?</li>
+          <li>Ved akutt fare: kontakt 113, legevakt eller annen akutt hjelp.</li>
+        </ul>
+      </article>
+    </section>
+
+    <div class="footer-box">
+      Dette arkivet er ment som støtte til refleksjon og første steg videre. Det erstatter ikke medisinsk hjelp,
+      akutt hjelp eller behandling, men kan være et sted å begynne når livet kjennes tungt.
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Et sted å begynne</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --card: #ffffff;
+      --text: #2d2a26;
+      --muted: #6f6a63;
+      --line: #e5ddd2;
+      --accent: #7a5c3e;
+      --accent-soft: #efe4d6;
+      --accent-dark: #5d452e;
+      --safe: #f8ede8;
+      --hero: linear-gradient(135deg, #f6eee4 0%, #f8f5ef 100%);
+      --shadow: 0 8px 28px rgba(72, 55, 38, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: var(--hero);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 42px 34px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px 0;
+      font-size: 42px;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .lead {
+      font-size: 18px;
+      color: #514b44;
+      margin: 0 0 18px 0;
+      max-width: 680px;
+    }
+
+    .hero-box {
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+    }
+
+    .hero-box h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .hero-box p {
+      margin: 0 0 10px 0;
+      color: var(--muted);
+    }
+
+    .quick-points {
+      margin: 14px 0 0 0;
+      padding-left: 18px;
+    }
+
+    .quick-points li {
+      margin-bottom: 8px;
+    }
+
+    .safe-box {
+      margin-top: 18px;
+      background: var(--safe);
+      border: 1px solid #eed4c6;
+      border-radius: 16px;
+      padding: 16px 18px;
+      color: #6a4536;
+      font-size: 15px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px 0;
+      font-size: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h3 {
+      margin: 24px 0 12px 0;
+      font-size: 18px;
+    }
+
+    .intro-text {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .label-light {
+      font-weight: 400;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #eee5da;
+      border-radius: 14px;
+      background: #fffdfa;
+    }
+
+    .label-light:hover {
+      background: #fcf7f0;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+      margin-top: 3px;
+      transform: scale(1.08);
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 14px;
+      margin-top: 8px;
+    }
+
+    .checks.single {
+      grid-template-columns: 1fr;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 400;
+      margin-top: 4px;
+    }
+
+    .section-note {
+      background: #faf6f1;
+      border: 1px solid #eee2d3;
+      color: #6b6158;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button, .mailbtn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .05s ease;
+    }
+
+    button:active, .mailbtn:active {
+      transform: translateY(1px);
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .secondary {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .ghost {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    .output {
+      min-height: 620px;
+      font-family: Consolas, "Courier New", monospace;
+      white-space: pre-wrap;
+      background: #fffefb;
+    }
+
+    .resource-box {
+      background: #fcfaf6;
+      border: 1px solid #ece2d4;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 18px;
+    }
+
+    .resource-box h3 {
+      margin-top: 0;
+    }
+
+    .resource-box ul {
+      margin: 10px 0 0 18px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .layout,
+      .checks,
+      .grid2 {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Et varmt første steg</div>
+          <h1>Et sted å begynne når livet er vanskelig</h1>
+          <p class="lead">
+            Noen ganger er det ikke så lett å vite hvor man skal begynne. Kanskje handler det om økonomi,
+            stress, helse, ensomhet, familie eller bare følelsen av at noe er tungt. Her kan du sette ord på det du står i,
+            og få hjelp til å finne en vei videre.
+          </p>
+          <p class="lead">
+            Du trenger ikke ha alle svarene. Det holder å begynne et sted.
+          </p>
+          <div class="safe-box">
+            <strong>Viktig:</strong> Denne siden er ment som en trygg kartlegging og hjelp til å finne riktig støtte.
+            Den erstatter ikke legehjelp, akutt hjelp eller behandling. Dersom situasjonen er akutt,
+            kontakt legevakt, 113 eller lokal krisehjelp med en gang.
+          </div>
+
+          <div style="margin-top: 22px;">
+            <a href="tanker_rad_og_sma_steg_videre.html" class="secondary mailbtn">Tanker, råd og små steg videre</a>
+          </div>
+        </div>
+
+        <div class="hero-box">
+          <h3>Hva skjer når du fyller ut skjemaet?</h3>
+          <p>Du kan krysse av for det som passer for deg, og beskrive situasjonen med egne ord.</p>
+          <ul class="quick-points">
+            <li>Du velger selv hvor mye du vil skrive</li>
+            <li>Du kan be om kontakt eller bare en oversikt</li>
+            <li>Din beskrivelse kan brukes til å finne riktige ressurspersoner</li>
+            <li>Målet er å gjøre veien videre litt klarere</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <section class="card">
+        <h2>Fortell litt om hva du trenger hjelp til</h2>
+        <p class="intro-text">
+          Du kan krysse av for én eller flere kategorier. Det er helt i orden hvis ting henger sammen.
+        </p>
+
+        <div class="grid2">
+          <label>
+            Navn
+            <input type="text" id="navn" placeholder="Du kan også skrive 'anonym' om du ønsker det">
+          </label>
+
+          <label>
+            E-post
+            <input type="email" id="epost" placeholder="Din e-postadresse">
+          </label>
+
+          <label>
+            Telefon
+            <input type="tel" id="telefon" placeholder="Telefonnummer (valgfritt)">
+          </label>
+
+          <label>
+            Hvordan ønsker du hjelp?
+            <select id="onskerHjelp">
+              <option value="">Velg</option>
+              <option value="Jeg ønsker at noen kontakter meg">Jeg ønsker at noen kontakter meg</option>
+              <option value="Jeg ønsker forslag til hvor jeg kan henvende meg">Jeg ønsker forslag til hvor jeg kan henvende meg</option>
+              <option value="Jeg ønsker bare å beskrive situasjonen først">Jeg ønsker bare å beskrive situasjonen først</option>
+            </select>
+          </label>
+        </div>
+
+        <h3>Hva gjelder det?</h3>
+        <div class="checks" id="kategorier">
+          <label class="label-light"><input type="checkbox" value="Økonomi og gjeld">Økonomi og gjeld</label>
+          <label class="label-light"><input type="checkbox" value="Stress og utmattelse">Stress og utmattelse</label>
+          <label class="label-light"><input type="checkbox" value="Psykisk belastning">Psykisk belastning</label>
+          <label class="label-light"><input type="checkbox" value="Psykosomatiske plager">Psykosomatiske plager</label>
+          <label class="label-light"><input type="checkbox" value="Fysisk helse">Fysisk helse</label>
+          <label class="label-light"><input type="checkbox" value="Ensomhet og sosial støtte">Ensomhet og sosial støtte</label>
+          <label class="label-light"><input type="checkbox" value="Familie og relasjoner">Familie og relasjoner</label>
+          <label class="label-light"><input type="checkbox" value="Arbeid og hverdag">Arbeid og hverdag</label>
+          <label class="label-light"><input type="checkbox" value="Sorg, tap eller krise">Sorg, tap eller krise</label>
+          <label class="label-light"><input type="checkbox" value="Rus eller avhengighet">Rus eller avhengighet</label>
+          <label class="label-light"><input type="checkbox" value="Bolig eller praktiske problemer">Bolig eller praktiske problemer</label>
+          <label class="label-light"><input type="checkbox" value="Jeg trenger noen å snakke med">Jeg trenger noen å snakke med</label>
+        </div>
+
+        <h3>Hvor mye haster det?</h3>
+        <div class="checks single" id="haster">
+          <label class="label-light"><input type="radio" name="hastergrad" value="Det haster ikke, men jeg trenger hjelp">Det haster ikke, men jeg trenger hjelp</label>
+          <label class="label-light"><input type="radio" name="hastergrad" value="Det haster litt, jeg trenger avklaring snart">Det haster litt, jeg trenger avklaring snart</label>
+          <label class="label-light"><input type="radio" name="hastergrad" value="Det oppleves som ganske akutt">Det oppleves som ganske akutt</label>
+        </div>
+
+        <h3>Litt mer om situasjonen</h3>
+        <div class="section-note">
+          Skriv gjerne med dine egne ord. Hva er vanskelig akkurat nå, og hva håper du å få hjelp til?
+        </div>
+
+        <label>
+          Beskrivelse
+          <textarea id="beskrivelse" placeholder="Eksempel: Jeg føler meg veldig sliten og urolig for tiden. Jeg strever også med økonomien, og vet ikke helt hvem jeg bør snakke med først."></textarea>
+        </label>
+
+        <div class="grid2">
+          <label>
+            Hvor lenge har dette vart?
+            <select id="varighet">
+              <option value="">Velg</option>
+              <option value="Noen dager">Noen dager</option>
+              <option value="Noen uker">Noen uker</option>
+              <option value="Noen måneder">Noen måneder</option>
+              <option value="Lenger tid">Lenger tid</option>
+            </select>
+          </label>
+
+          <label>
+            Hva ønsker du mest akkurat nå?
+            <select id="behovNa">
+              <option value="">Velg</option>
+              <option value="Noen å snakke med">Noen å snakke med</option>
+              <option value="Hjelp til å sortere situasjonen">Hjelp til å sortere situasjonen</option>
+              <option value="Praktisk veiledning">Praktisk veiledning</option>
+              <option value="Kontakt med riktig fagperson">Kontakt med riktig fagperson</option>
+            </select>
+          </label>
+        </div>
+
+        <h3>Hva slags støtte tror du kan passe?</h3>
+        <div class="checks" id="stotte">
+          <label class="label-light"><input type="checkbox" value="Samtale og medmenneskelig støtte">Samtale og medmenneskelig støtte</label>
+          <label class="label-light"><input type="checkbox" value="Hjelp fra fagperson">Hjelp fra fagperson</label>
+          <label class="label-light"><input type="checkbox" value="Hjelp til økonomisk oversikt">Hjelp til økonomisk oversikt</label>
+          <label class="label-light"><input type="checkbox" value="Veiledning i møte med offentlige tjenester">Veiledning i møte med offentlige tjenester</label>
+          <label class="label-light"><input type="checkbox" value="Hjelp til å finne lokale tilbud">Hjelp til å finne lokale tilbud</label>
+          <label class="label-light"><input type="checkbox" value="Jeg er usikker og trenger hjelp til å finne ut av det">Jeg er usikker og trenger hjelp til å finne ut av det</label>
+        </div>
+
+        <div class="buttons">
+          <button class="primary" type="button" onclick="genererOppsummering()">Generer oppsummering</button>
+          <button class="ghost" type="button" onclick="kopierOppsummering()">Kopier tekst</button>
+          <button class="ghost" type="button" onclick="nullstillSkjema()">Nullstill</button>
+          <a class="secondary mailbtn" id="mailLink" href="mailto:kontakt@dinside.no?subject=Forespørsel%20om%20hjelp">Åpne e-post</a>
+        </div>
+
+        <div class="footer-note">
+          Tips: Du kan senere koble dette skjemaet til e-post, database eller en administrasjonsside med ressurspersoner.
+        </div>
+      </section>
+
+      <aside class="card">
+        <h2>Oppsummering</h2>
+        <p class="intro-text">
+          Her bygges en ryddig oppsummering som kan brukes videre for å finne riktig hjelp eller videresende til en ressursperson.
+        </p>
+
+        <textarea id="output" class="output" placeholder="Trykk på 'Generer oppsummering' for å lage en strukturert tekst."></textarea>
+
+        <div class="resource-box">
+          <h3>Eksempler på mulige veier videre</h3>
+          <ul>
+            <li>Fastlege eller helsepersonell</li>
+            <li>Psykolog, terapeut eller samtaleperson</li>
+            <li>Økonomisk rådgivning eller gjeldshjelp</li>
+            <li>NAV eller kommunale tjenester</li>
+            <li>Frivilligsentral, besøksvenn eller likeperson</li>
+            <li>Familievernkontor eller lokale støttetiltak</li>
+          </ul>
+        </div>
+
+        <div class="safe-box" style="margin-top:18px;">
+          <strong>Ved akutt fare:</strong> Dersom noen står i en akutt krise eller fare for å skade seg selv eller andre,
+          må siden tydelig vise videre til 113, legevakt eller annen akutt hjelp.
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    function hentValgteFra(containerId) {
+      return Array.from(document.querySelectorAll('#' + containerId + ' input[type="checkbox"]:checked'))
+        .map(cb => '- ' + cb.value);
+    }
+
+    function hentValgtRadio(name) {
+      const valgt = document.querySelector('input[name="' + name + '"]:checked');
+      return valgt ? valgt.value : '';
+    }
+
+    function felt(id) {
+      return document.getElementById(id).value.trim();
+    }
+
+    function genererOppsummering() {
+      const data = {
+        navn: felt('navn'),
+        epost: felt('epost'),
+        telefon: felt('telefon'),
+        onskerHjelp: felt('onskerHjelp'),
+        beskrivelse: felt('beskrivelse'),
+        varighet: felt('varighet'),
+        behovNa: felt('behovNa'),
+        haster: hentValgtRadio('hastergrad')
+      };
+
+      const kategorier = hentValgteFra('kategorier');
+      const stotte = hentValgteFra('stotte');
+
+      let txt = '';
+      txt += 'FORESPØRSEL OM HJELP\n';
+      txt += '===================\n\n';
+      txt += 'Navn: ' + (data.navn || '-') + '\n';
+      txt += 'E-post: ' + (data.epost || '-') + '\n';
+      txt += 'Telefon: ' + (data.telefon || '-') + '\n';
+      txt += 'Ønsker hjelp på denne måten: ' + (data.onskerHjelp || '-') + '\n';
+      txt += 'Hvor mye haster det: ' + (data.haster || '-') + '\n';
+      txt += 'Varighet: ' + (data.varighet || '-') + '\n';
+      txt += 'Viktigste behov akkurat nå: ' + (data.behovNa || '-') + '\n\n';
+
+      txt += 'Kategorier:\n';
+      txt += kategorier.length ? kategorier.join('\n') + '\n\n' : '- Ingen valgt\n\n';
+
+      txt += 'Ønsket støtte:\n';
+      txt += stotte.length ? stotte.join('\n') + '\n\n' : '- Ingen valgt\n\n';
+
+      txt += 'Beskrivelse av situasjonen:\n';
+      txt += (data.beskrivelse || '-') + '\n\n';
+
+      txt += 'Forslag til videre vurdering:\n';
+      txt += '- Vurdér om saken bør møtes med samtalestøtte, praktisk veiledning eller videre henvisning.\n';
+      txt += '- Vurdér om det er behov for lokal ressursperson, fagperson eller offentlig tjeneste.\n';
+
+      document.getElementById('output').value = txt;
+
+      const subject = encodeURIComponent('Forespørsel om hjelp - ' + (data.navn || 'uten navn'));
+      const body = encodeURIComponent(txt);
+      document.getElementById('mailLink').href = 'mailto:kontakt@dinside.no?subject=' + subject + '&body=' + body;
+    }
+
+    async function kopierOppsummering() {
+      const output = document.getElementById('output');
+      if (!output.value.trim()) {
+        genererOppsummering();
+      }
+      try {
+        await navigator.clipboard.writeText(output.value);
+        alert('Oppsummeringen er kopiert til utklippstavlen.');
+      } catch (e) {
+        output.select();
+        document.execCommand('copy');
+        alert('Oppsummeringen er kopiert til utklippstavlen.');
+      }
+    }
+
+    function nullstillSkjema() {
+      document.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach(el => el.value = '');
+      document.querySelectorAll('select').forEach(el => el.selectedIndex = 0);
+      document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(el => el.checked = false);
+      document.getElementById('output').value = '';
+      document.getElementById('mailLink').href = 'mailto:kontakt@dinside.no?subject=Forespørsel%20om%20hjelp';
+    }
+  </script>
+</body>
+</html>
